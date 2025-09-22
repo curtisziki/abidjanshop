@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panier | AbidjanShop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Abidjan<span>Shop</span></a>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="produit.html">Produits</a>
+        <a href="panier.html" class="active">Panier <span class="cart-count" id="cartCount">0</span></a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button id="themeToggle" class="btn icon" aria-label="Basculer thème">🌓</button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="section-title">Votre panier</h1>
+      <div id="cartContainer" class="cart"></div>
+
+      <h2 class="section-title small">Validation de commande</h2>
+      <form id="checkoutForm" class="checkout">
+        <div class="form-row">
+          <label>Produit(s)</label>
+          <input id="orderProducts" type="text" placeholder="Nom du produit" required>
+        </div>
+        <div class="form-row">
+          <label>Nom complet</label>
+          <input id="customerName" type="text" placeholder="Votre nom" required>
+        </div>
+        <div class="form-row">
+          <label>Adresse de livraison</label>
+          <input id="customerAddress" type="text" placeholder="Quartier, repère…" required>
+        </div>
+        <div class="form-row">
+          <label>Numéro de téléphone</label>
+          <input id="customerPhone" type="tel" placeholder="07 xx xx xx xx" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Valider votre commande via WhatsApp</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Librairie Générale</strong>
+        <p>Abidjan, Abobo Té</p>
+        <p>WhatsApp: +225 07 57 72 79 70 / 07 79 88 76 97</p>
+      </div>
+      <div>
+        <p>© <span id="year"></span> AbidjanShop. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.LG.initPage('cart');
+      window.LG.renderCart(document.getElementById('cartContainer'));
+      window.LG.setupCheckout('checkoutForm');
+    });
+  </script>
+</body>
+</html>

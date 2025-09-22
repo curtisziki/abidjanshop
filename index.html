@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AbidjanShop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Abidjan<span>Shop</span></a>
+      <nav class="nav">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="produit.html">Produits</a>
+        <a href="panier.html">Panier <span class="cart-count" id="cartCount">0</span></a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button id="themeToggle" class="btn icon" aria-label="Basculer thème">🌓</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Articles scolaires et de maison à petit prix !</h1>
+          <p>Fournitures de qualité et essentiels pour la maison — à moindre coût. Livraison rapide partout à Abidjan.</p>
+          <div class="hero-cta">
+            <a href="produit.html" class="btn btn-primary">Voir les produits</a>
+            <a href="https://wa.me/2250757727970" target="_blank" rel="noopener" class="btn btn-outline">Commander via WhatsApp</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/back.jpg" alt="Fournitures scolaires et articles de maison"/>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Catégories</h2>
+        <div class="grid categories">
+          <a href="produit.html#scolaire" class="category-card" style="--accent:#ff3d71">
+            <img src="images/BIC-BLEU.jpg" alt="Scolaire">
+            <div>
+              <h3>Scolaire</h3>
+              <p>Stylos, cahiers, calculatrices, géométrie…</p>
+            </div>
+          </a>
+          <a href="produit.html#maison" class="category-card" style="--accent:#00e096">
+            <img src="images/serviette-de-table.jpg" alt="Maison">
+            <div>
+              <h3>Maison</h3>
+              <p>vaisselle, serviettes de table, sacs poubelles, hygiène…</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Produits populaires</h2>
+        <div id="featuredGrid" class="grid products"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AbidjanShop</strong>
+        <p>Abidjan, Abobo Té</p>
+        <p>WhatsApp: +225 07 57 72 79 70 / 07 79 88 76 97</p>
+      </div>
+      <div>
+        <p>© <span id="year"></span> AbidjanShop. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.LG.initPage('home');
+      const featured = window.LG.products.slice(0, 8);
+      window.LG.renderProducts(document.getElementById('featuredGrid'), featured);
+    });
+  </script>
+</body>
+</html>

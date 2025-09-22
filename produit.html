@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produits | Librairie Générale</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Librairie <span>Générale</span></a>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="produit.html" class="active">Produits</a>
+        <a href="panier.html">Panier <span class="cart-count" id="cartCount">0</span></a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button id="themeToggle" class="btn icon" aria-label="Basculer thème">🌓</button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="section-title">Tous les produits</h1>
+      <div class="filters">
+        <button class="chip" data-filter="all">Tous</button>
+        <button class="chip" data-filter="scolaire">Scolaire</button>
+        <button class="chip" data-filter="maison">Maison</button>
+      </div>
+      <div id="productGrid" class="grid products"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Librairie Générale</strong>
+        <p>Abidjan, Abobo Té</p>
+        <p>WhatsApp: +225 07 57 72 79 70 / 07 79 88 76 97</p>
+      </div>
+      <div>
+        <p>© <span id="year"></span> Librairie Générale. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.LG.initPage('products');
+      const grid = document.getElementById('productGrid');
+      window.LG.renderProducts(grid, window.LG.products);
+      document.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.getAttribute('data-filter');
+          const list = f === 'all' ? window.LG.products : window.LG.products.filter(p => p.category === f);
+          grid.innerHTML = '';
+          window.LG.renderProducts(grid, list);
+        });
+      });
+      if (location.hash === '#scolaire') {
+        document.querySelector('.chip[data-filter="scolaire"]').click();
+      } else if (location.hash === '#maison') {
+        document.querySelector('.chip[data-filter="maison"]').click();
+      }
+    });
+  </script>
+</body>
+</html>

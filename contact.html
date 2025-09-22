@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | AbidjanShop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Abidjan<span>Shop</span></a>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="produit.html">Produits</a>
+        <a href="panier.html">Panier <span class="cart-count" id="cartCount">0</span></a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <button id="themeToggle" class="btn icon" aria-label="Basculer thème">🌓</button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="section-title">Contact</h1>
+      <div class="contact">
+        <p>AbidjanShop — Abidjan, Abobo Té</p>
+        <p>WhatsApp: <a class="link" href="https://wa.me/2250757727970" target="_blank" rel="noopener">+225 07 57 72 79 70</a> / <a class="link" href="https://wa.me/2250779887697" target="_blank" rel="noopener">07 79 88 76 97</a></p>
+        <div class="cta-row">
+          <a href="https://wa.me/2250757727970" class="btn btn-primary" target="_blank" rel="noopener">Écrire au vendeur 1</a>
+          <a href="https://wa.me/2250779887697" class="btn btn-outline" target="_blank" rel="noopener">Écrire au vendeur 2</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AbidjanShop</strong>
+        <p>Abidjan, Abobo Té</p>
+        <p>WhatsApp: +225 07 57 72 79 70 / 07 79 88 76 97</p>
+      </div>
+      <div>
+        <p>© <span id="year"></span> AbidjanShop. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.LG.initPage('contact');
+    });
+  </script>
+</body>
+</html>
