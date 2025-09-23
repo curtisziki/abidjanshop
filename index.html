@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AbidjanShop</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,13 +11,18 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html">Abidjan<span>Shop</span></a>
-      <nav class="nav">
-        <a href="index.html" class="active">Accueil</a>
+      <a class="logo" href="acceuil.html">Abidjan<span>Shop</span></a>
+
+      <!-- Burger pour mobile -->
+      <button class="burger" id="burgerMenu" aria-label="Menu mobile">☰</button>
+
+      <nav class="nav" id="navMenu">
+        <a href="acceuil.html" class="active">Accueil</a>
         <a href="produit.html">Produits</a>
         <a href="panier.html">Panier <span class="cart-count" id="cartCount">0</span></a>
         <a href="contact.html">Contact</a>
       </nav>
+
       <button id="themeToggle" class="btn icon" aria-label="Basculer thème">🌓</button>
     </div>
   </header>
@@ -86,6 +90,15 @@
   <script src="script.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Burger menu toggle
+      const burger = document.getElementById('burgerMenu');
+      const nav = document.getElementById('navMenu');
+
+      burger.addEventListener('click', () => {
+        nav.classList.toggle('open');
+      });
+
+      // Produits populaires
       window.LG.initPage('home');
       const featured = window.LG.products.slice(0, 8);
       window.LG.renderProducts(document.getElementById('featuredGrid'), featured);
