@@ -13,12 +13,18 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html">Abidjan<span>Shop</span></a>
-      <nav class="nav">
+
+      <!-- Burger Button -->
+      <button class="burger" id="burgerBtn" aria-label="Menu">&#9776;</button>
+
+      <!-- Navigation -->
+      <nav class="nav" id="mainNav">
         <a href="index.html">Accueil</a>
         <a href="produit.html" class="active">Produits</a>
         <a href="panier.html">Panier <span class="cart-count" id="cartCount">0</span></a>
         <a href="contact.html">Contact</a>
       </nav>
+
       <button id="themeToggle" class="btn icon" aria-label="Basculer thème">🌓</button>
     </div>
   </header>
@@ -50,6 +56,7 @@
 
   <script src="script.js"></script>
   <script>
+    // Script pour filtres produits
     document.addEventListener('DOMContentLoaded', () => {
       window.LG.initPage('products');
       const grid = document.getElementById('productGrid');
@@ -67,6 +74,13 @@
       } else if (location.hash === '#maison') {
         document.querySelector('.chip[data-filter="maison"]').click();
       }
+    });
+
+    // Script menu burger
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mainNav = document.getElementById('mainNav');
+    burgerBtn.addEventListener('click', () => {
+      mainNav.classList.toggle('nav-open');
     });
   </script>
 </body>

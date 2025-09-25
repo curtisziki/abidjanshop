@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- <title>Accueil | Librairie Générale</title> -->
+  <title>Accueil | AbidjanShop</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,12 +13,18 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="acceuil.html">Abidjan<span>Shop</span></a>
-      <nav class="nav">
+
+      <!-- BOUTON BURGER -->
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu">&#9776;</button>
+
+      <!-- MENU NAVIGATION -->
+      <nav class="nav" id="mainNav">
         <a href="acceuil.html" class="active">Accueil</a>
         <a href="produit.html">Produits</a>
         <a href="panier.html">Panier <span class="cart-count" id="cartCount">0</span></a>
         <a href="contact.html">Contact</a>
       </nav>
+
       <button id="themeToggle" class="btn icon" aria-label="Basculer thème">🌓</button>
     </div>
   </header>
@@ -55,7 +61,7 @@
             <img src="images/serviette-de-table.jpg" alt="Maison">
             <div>
               <h3>Maison</h3>
-              <p>vaisselle, serviettes de table, sacs poubelles, hygiène…</p>
+              <p>Vaisselle, serviettes de table, sacs poubelles, hygiène…</p>
             </div>
           </a>
         </div>
@@ -90,8 +96,13 @@
       const featured = window.LG.products.slice(0, 8);
       window.LG.renderProducts(document.getElementById('featuredGrid'), featured);
     });
+
+    // BOUTON BURGER
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mainNav = document.getElementById('mainNav');
+    burgerBtn.addEventListener('click', () => {
+      mainNav.classList.toggle('nav-open');
+    });
   </script>
 </body>
 </html>
-
-
